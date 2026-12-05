@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>OhMyNote - 把想法留在自己的设备上</title>
+    <meta
+      name="description"
+      content="OhMyNote 是一款本地优先、完全离线可用的桌面知识管理软件。笔记、画布、任务、日记与加密保险库，都保存在你自己的设备上。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://loveylwforever.github.io/ohmynote-site/" />
+    <meta property="og:title" content="OhMyNote - 把想法留在自己的设备上" />
+    <meta
+      property="og:description"
+      content="本地优先的桌面知识库。笔记、画布、任务与日记，离线可用，数据始终属于你。"
+    />
+    <meta property="og:image" content="https://loveylwforever.github.io/ohmynote-site/assets/hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://loveylwforever.github.io/ohmynote-site/assets/hero.jpg" />
+    <link rel="icon" href="assets/app-icon.png" />
+    <link rel="preload" href="assets/hero.jpg" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="OhMyNote 首页">
+          <img src="assets/app-icon.png" alt="" width="34" height="34" />
+          <span>OhMyNote</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="主导航">
+          <a href="#features">功能</a>
+          <a href="#data">数据</a>
+          <a href="#download">下载</a>
+          <a href="https://github.com/loveylwforever/personal-note-tauri" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题">浅色</button>
+          <a class="button button-primary button-small" href="#download">下载应用</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav">菜单</button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+        <a href="#features">功能</a>
+        <a href="#data">数据</a>
+        <a href="#download">下载</a>
+        <a href="https://github.com/loveylwforever/personal-note-tauri" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">本地优先的桌面知识库</p>
+            <h1>把想法留在<br />自己的设备上</h1>
+            <p class="hero-subtext">笔记、画布、任务与日记，离线可用，数据始终保存在你选择的本地目录。</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#download">下载应用</a>
+              <a class="button button-secondary" href="#features">了解功能</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="assets/hero.jpg" alt="放在桌面上的笔记本电脑、笔记本与纸质资料" width="1024" height="934" fetchpriority="high" />
+          </div>
+        </div>
+      </section>
+
+      <section class="proof-strip" aria-label="平台与隐私特性">
+        <div class="container proof-grid">
+          <div><span class="proof-label">支持平台</span><span class="proof-value">macOS / Windows / Linux</span></div>
+          <div><span class="proof-label">账号</span><span class="proof-value">无需注册</span></div>
+          <div><span class="proof-label">网络</span><span class="proof-value">完全离线可用</span></div>
+          <div><span class="proof-label">数据位置</span><span class="proof-value">你选择的文件夹</span></div>
+        </div>
+      </section>
+
+      <section class="section features" id="features">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <h2>一个空间，装下不同工作方式</h2>
+            <p>从一段文字到一张画布，从待办到复盘，内容都留在同一个知识库里。</p>
+          </div>
+
+          <div class="bento">
+            <article class="bento-cell bento-image" data-reveal>
+              <img src="assets/workspace.jpg" alt="桌面上的笔记本电脑、打开的手帐与便签" width="1024" height="934" loading="lazy" />
+              <div class="bento-image-copy">
+                <h3>写给思考，也写给行动</h3>
+                <p>Markdown 笔记、无限画布、思维导图、多维表与知识卡片，可以相互连接。</p>
+              </div>
+            </article>
+
+            <article class="bento-cell bento-folder" data-reveal>
+              <h3>文件就在你手里</h3>
+              <p>笔记是 Markdown，画布是本地文件，附件按目录保存。备份和迁移不需要导出工具。</p>
+              <pre class="folder-tree" aria-label="知识库目录示例"><code>workspace.json
+notes/
+canvases/
+databases/
+journals/
+assets/</code></pre>
+            </article>
+
+            <article class="bento-cell bento-tasks" data-reveal>
+              <h3>任务不只是清单</h3>
+              <p>清单、看板、四象限、甘特图与统计视图共用一份本地任务数据。重复任务按规则自动展开。</p>
+              <div class="keyword-row" aria-label="任务能力">
+                <span>自定义状态</span>
+                <span>重复规则</span>
+                <span>截止日期</span>
+              </div>
+            </article>
+
+            <article class="bento-cell bento-vault" data-reveal>
+              <h3>需要时再上锁</h3>
+              <p>应用锁、加密笔记、PIN 保险库、整库加密与加密备份都可以按你的习惯开启。</p>
+              <div class="tech-line">PBKDF2-SHA256　AES-GCM-256</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section workflow" aria-labelledby="workflow-title">
+        <div class="container">
+          <h2 id="workflow-title" data-reveal>从闪念到复盘，流程不断线</h2>
+          <div class="workflow-scroll" data-reveal>
+            <article class="workflow-item">
+              <h3>随手记下</h3>
+              <p>快捷键唤起快速捕获，把一句话写进笔记、任务或今天的日记。</p>
+            </article>
+            <article class="workflow-item">
+              <h3>展开关系</h3>
+              <p>在画布和思维导图里整理线索，让零散内容变成可以看见的结构。</p>
+            </article>
+            <article class="workflow-item">
+              <h3>排进日程</h3>
+              <p>统一日历汇总日记、事件与任务，按日查看要做的事。</p>
+            </article>
+            <article class="workflow-item">
+              <h3>回头找到</h3>
+              <p>全局检索标题、正文、任务、书签与联系人，用关键词一键跳转。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section data" id="data">
+        <div class="container data-grid">
+          <div class="data-copy" data-reveal>
+            <h2>你的知识库，不依赖云端</h2>
+            <p>OhMyNote 不要求账号，也不把内容上传到云端。你指定一个存储目录，应用只在这个目录里读写。断网时所有核心功能照常工作。</p>
+            <p>需要换设备时，直接复制整个目录。需要更强保护时，再开启加密。决定权始终在你手上。</p>
+          </div>
+          <div class="data-panel" data-reveal>
+            <div class="data-panel-head">
+              <img src="assets/app-icon.png" alt="" width="28" height="28" />
+              <span>存储根目录</span>
+            </div>
+            <ul class="data-list">
+              <li><span>workspace.json</span><span>目录结构</span></li>
+              <li><span>notes</span><span>Markdown 笔记</span></li>
+              <li><span>tasks.db</span><span>本地任务库</span></li>
+              <li><span>events.json</span><span>日历事件</span></li>
+              <li><span>vault.json.enc</span><span>加密保险库</span></li>
+            </ul>
+            <p class="data-footnote">浏览器中也提供独立虚拟空间，用于临时体验。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section download" id="download">
+        <div class="container download-panel" data-reveal>
+          <div class="download-copy">
+            <h2>下载 OhMyNote</h2>
+            <p>选择适合你系统的安装包。发布记录与历史版本都在 GitHub Releases。</p>
+          </div>
+          <div class="download-actions">
+            <span class="platform-line">macOS　Windows　Linux</span>
+            <a class="button button-primary button-large" href="https://github.com/loveylwforever/personal-note-tauri/releases" target="_blank" rel="noopener noreferrer">下载应用</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand footer-brand" href="#top">
+          <img src="assets/app-icon.png" alt="" width="30" height="30" />
+          <span>OhMyNote</span>
+        </a>
+        <p>把想法留在自己的设备上。</p>
+        <nav aria-label="页脚导航">
+          <a href="#features">功能</a>
+          <a href="#data">数据</a>
+          <a href="https://github.com/loveylwforever/personal-note-tauri/releases" target="_blank" rel="noopener noreferrer">发布记录</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
