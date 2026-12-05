@@ -4,20 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>OhMyNote - 把想法留在自己的设备上</title>
+    <title>OhMyNote - 本地优先的专业知识工作台</title>
     <meta
       name="description"
-      content="OhMyNote 是一款本地优先、完全离线可用的桌面知识管理软件。笔记、画布、任务、日记与加密保险库，都保存在你自己的设备上。"
+      content="OhMyNote 是面向研究者、写作者与项目推进者的本地优先桌面知识工作台。笔记、画布、任务与日记离线可用，数据保存在自己的设备上。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://loveylwforever.github.io/ohmynote-site/" />
-    <meta property="og:title" content="OhMyNote - 把想法留在自己的设备上" />
+    <meta property="og:title" content="OhMyNote - 本地优先的专业知识工作台" />
     <meta
       property="og:description"
-      content="本地优先的桌面知识库。笔记、画布、任务与日记，离线可用，数据始终属于你。"
+      content="为研究者、写作者与项目推进者打造。离线可用，数据由你掌控。"
     />
     <meta property="og:image" content="https://loveylwforever.github.io/ohmynote-site/assets/hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:description" content="为研究者、写作者与项目推进者打造。离线可用，数据由你掌控。" />
     <meta name="twitter:image" content="https://loveylwforever.github.io/ohmynote-site/assets/hero.jpg" />
     <link rel="icon" href="assets/app-icon.png" />
     <link rel="preload" href="assets/hero.jpg" as="image" />
@@ -35,6 +36,7 @@
         </a>
 
         <nav class="desktop-nav" aria-label="主导航">
+          <a href="#audience">场景</a>
           <a href="#features">功能</a>
           <a href="#tech">技术栈</a>
           <a href="#data">数据</a>
@@ -50,6 +52,7 @@
       </div>
 
       <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+        <a href="#audience">场景</a>
         <a href="#features">功能</a>
         <a href="#tech">技术栈</a>
         <a href="#data">数据</a>
@@ -62,9 +65,9 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">本地优先的桌面知识库</p>
-            <h1>把想法留在<br />自己的设备上</h1>
-            <p class="hero-subtext">笔记、画布、任务与日记，离线可用，数据始终属于你。</p>
+            <p class="eyebrow">本地优先的知识工作台</p>
+            <h1>把知识资产<br />留在自己的设备</h1>
+            <p class="hero-subtext">为研究者、写作者与项目推进者打造。离线可用，数据由你掌控。</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#download">下载应用</a>
               <a class="button button-secondary" href="#features">了解功能</a>
@@ -76,34 +79,57 @@
         </div>
       </section>
 
-      <section class="proof-strip" aria-label="平台与隐私特性">
+      <section class="proof-strip" aria-label="平台与数据特性">
         <div class="container proof-grid">
-          <div><span class="proof-label">支持平台</span><span class="proof-value">macOS / Windows / Linux</span></div>
-          <div><span class="proof-label">账号</span><span class="proof-value">无需注册</span></div>
-          <div><span class="proof-label">网络</span><span class="proof-value">完全离线可用</span></div>
-          <div><span class="proof-label">数据位置</span><span class="proof-value">你选择的文件夹</span></div>
+          <div><span class="proof-label">适用平台</span><span class="proof-value">macOS / Windows / Linux</span></div>
+          <div><span class="proof-label">账户体系</span><span class="proof-value">无需注册</span></div>
+          <div><span class="proof-label">运行状态</span><span class="proof-value">离线可用</span></div>
+          <div><span class="proof-label">数据位置</span><span class="proof-value">本地目录</span></div>
+        </div>
+      </section>
+
+      <section class="section audience" id="audience">
+        <div class="container audience-grid">
+          <div class="audience-intro" data-reveal>
+            <h2>为持续的知识工作而设计</h2>
+            <p>从资料收集到任务复盘，OhMyNote 覆盖需要长期积累的工作路径。</p>
+          </div>
+          <div class="audience-list" data-reveal>
+            <article class="audience-row">
+              <h3>研究与资料整理</h3>
+              <p>导入 Markdown 与网页内容，保留原始文件，按目录长期归档。</p>
+            </article>
+            <article class="audience-row">
+              <h3>写作与内容生产</h3>
+              <p>富文本与源码双模式编辑，表格、代码块与图片随文档保存。</p>
+            </article>
+            <article class="audience-row">
+              <h3>项目推进与复盘</h3>
+              <p>清单、看板、四象限与甘特图共用任务数据，日历统一呈现安排。</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="section features" id="features">
         <div class="container">
           <div class="section-heading" data-reveal>
-            <h2>一个空间，装下不同工作方式</h2>
-            <p>从一段文字到一张画布，从待办到复盘，内容都留在同一个知识库里。</p>
+            <h2>资料、想法与任务，保持上下文</h2>
+            <p>不同载体共用本地知识库，写作、画布、计划与复盘可以在同一处完成。</p>
           </div>
 
           <div class="bento">
             <article class="bento-cell bento-image" data-reveal>
               <img src="assets/app-task.webp" alt="OhMyNote 新建任务界面" width="1800" height="1068" loading="lazy" />
               <div class="bento-image-copy">
-                <h3>写给思考，也写给行动</h3>
-                <p>笔记、画布和任务放在同一个知识库里，设置状态、日期与重复规则后即可开始执行。</p>
+                <h3>从资料到行动，保持上下文</h3>
+                <p>笔记、画布与任务在同一知识库中相互连接，状态、日期与重复规则可直接设定。</p>
               </div>
             </article>
 
             <article class="bento-cell bento-folder" data-reveal>
-              <h3>文件就在你手里</h3>
-              <p>笔记是 Markdown，画布是本地文件，附件按目录保存。备份和迁移不需要导出工具。</p>
+              <h3>文件结构清晰，迁移不依赖服务</h3>
+              <p>笔记为 Markdown，画布为本地文件，附件按目录保存。复制目录即可完成迁移。</p>
               <pre class="folder-tree" aria-label="知识库目录示例"><code>workspace.json
 notes/
 canvases/
@@ -113,8 +139,8 @@ assets/</code></pre>
             </article>
 
             <article class="bento-cell bento-tasks" data-reveal>
-              <h3>任务不只是清单</h3>
-              <p>清单、看板、四象限、甘特图与统计视图共用一份本地任务数据。重复任务按规则自动展开。</p>
+              <h3>覆盖规划与复盘的多种视图</h3>
+              <p>清单、看板、四象限、甘特图与统计视图共用同一份任务数据。</p>
               <div class="keyword-row" aria-label="任务能力">
                 <span>自定义状态</span>
                 <span>重复规则</span>
@@ -123,9 +149,33 @@ assets/</code></pre>
             </article>
 
             <article class="bento-cell bento-vault" data-reveal>
-              <h3>需要时再上锁</h3>
-              <p>应用锁、加密笔记、PIN 保险库、整库加密与加密备份都可以按你的习惯开启。</p>
+              <h3>敏感内容可按需加密</h3>
+              <p>应用锁、加密笔记、PIN 保险库、整库加密与加密备份按使用习惯开启。</p>
               <div class="tech-line">PBKDF2-SHA256　AES-GCM-256</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section workflow" aria-labelledby="workflow-title">
+        <div class="container">
+          <h2 id="workflow-title" data-reveal>从收集到复盘，形成完整闭环</h2>
+          <div class="workflow-scroll" data-reveal>
+            <article class="workflow-item">
+              <h3>收集</h3>
+              <p>快速捕获把片段写入笔记、任务或当日日记。</p>
+            </article>
+            <article class="workflow-item">
+              <h3>整理</h3>
+              <p>在画布与思维导图中建立关系，让资料形成结构。</p>
+            </article>
+            <article class="workflow-item">
+              <h3>计划</h3>
+              <p>任务按状态、优先级与时间排布，日历统一呈现。</p>
+            </article>
+            <article class="workflow-item">
+              <h3>检索</h3>
+              <p>全局搜索覆盖标题、正文、任务、书签与联系人。</p>
             </article>
           </div>
         </div>
@@ -134,8 +184,8 @@ assets/</code></pre>
       <section class="section tech" id="tech">
         <div class="container">
           <div class="section-heading" data-reveal>
-            <h2>技术栈组成</h2>
-            <p>桌面外壳、界面状态、编辑画布和本地数据，各自有清晰边界。</p>
+            <h2>架构清晰，边界明确</h2>
+            <p>从桌面运行时到数据层，每一层都可以独立维护与演进。</p>
           </div>
 
           <figure class="tech-shot" data-reveal>
@@ -145,48 +195,24 @@ assets/</code></pre>
 
           <div class="tech-layers" data-reveal>
             <article class="tech-layer">
-              <h3>桌面外壳</h3>
+              <h3>桌面运行时</h3>
               <p>Tauri 2 与 Rust 负责窗口、托盘、文件访问和 SQLite 命令。</p>
               <div class="tech-tags"><span>Tauri 2</span><span>Rust</span><span>rusqlite</span></div>
             </article>
             <article class="tech-layer">
-              <h3>界面与状态</h3>
+              <h3>应用界面</h3>
               <p>React 19、TypeScript 严格模式和 Zustand 管理多标签工作区。</p>
               <div class="tech-tags"><span>React 19</span><span>TypeScript</span><span>Zustand</span><span>Vite</span></div>
             </article>
             <article class="tech-layer">
-              <h3>编辑与画布</h3>
+              <h3>编辑引擎</h3>
               <p>Lexical 处理 Markdown 笔记，Drawnix 与 Plait 承载画布和导图。</p>
               <div class="tech-tags"><span>Lexical</span><span>Drawnix</span><span>Plait</span></div>
             </article>
             <article class="tech-layer">
-              <h3>本地数据与安全</h3>
+              <h3>数据与加密</h3>
               <p>Markdown、JSON 与 SQLite 落盘，PBKDF2 和 AES-GCM 用于可选加密。</p>
               <div class="tech-tags"><span>Markdown</span><span>SQLite</span><span>PBKDF2</span><span>AES-GCM</span></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section workflow" aria-labelledby="workflow-title">
-        <div class="container">
-          <h2 id="workflow-title" data-reveal>从闪念到复盘，流程不断线</h2>
-          <div class="workflow-scroll" data-reveal>
-            <article class="workflow-item">
-              <h3>随手记下</h3>
-              <p>快捷键唤起快速捕获，把一句话写进笔记、任务或今天的日记。</p>
-            </article>
-            <article class="workflow-item">
-              <h3>展开关系</h3>
-              <p>在画布和思维导图里整理线索，让零散内容变成可以看见的结构。</p>
-            </article>
-            <article class="workflow-item">
-              <h3>排进日程</h3>
-              <p>统一日历汇总日记、事件与任务，按日查看要做的事。</p>
-            </article>
-            <article class="workflow-item">
-              <h3>回头找到</h3>
-              <p>全局检索标题、正文、任务、书签与联系人，用关键词一键跳转。</p>
             </article>
           </div>
         </div>
@@ -195,9 +221,9 @@ assets/</code></pre>
       <section class="section data" id="data">
         <div class="container data-grid">
           <div class="data-copy" data-reveal>
-            <h2>你的知识库，不依赖云端</h2>
-            <p>OhMyNote 不要求账号，也不把内容上传到云端。你指定一个存储目录，应用只在这个目录里读写。断网时所有核心功能照常工作。</p>
-            <p>需要换设备时，直接复制整个目录。需要更强保护时，再开启加密。决定权始终在你手上。</p>
+            <h2>数据不离开你的设备</h2>
+            <p>OhMyNote 不要求账号，也不依赖云端服务。你指定存储目录，应用只在该目录内读写。断网时，核心功能保持可用。</p>
+            <p>更换设备时复制目录即可；需要更强保护时再开启加密。数据所有权始终明确。</p>
           </div>
           <div class="data-panel" data-reveal>
             <div class="data-panel-head">
@@ -219,11 +245,11 @@ assets/</code></pre>
       <section class="section download" id="download">
         <div class="container download-panel" data-reveal>
           <div class="download-copy">
-            <h2>下载 OhMyNote</h2>
-            <p>选择适合你系统的安装包。发布记录与历史版本都在 GitHub Releases。</p>
+            <h2>获取 OhMyNote</h2>
+            <p>支持 macOS、Windows 与 Linux。安装包与历史版本通过 GitHub Releases 发布。</p>
           </div>
           <div class="download-actions">
-            <span class="platform-line">macOS　Windows　Linux</span>
+            <span class="platform-line">macOS / Windows / Linux</span>
             <a class="button button-primary button-large" href="https://github.com/loveylwforever/personal-note-tauri/releases" target="_blank" rel="noopener noreferrer">下载应用</a>
           </div>
         </div>
@@ -236,8 +262,9 @@ assets/</code></pre>
           <img src="assets/app-icon.png" alt="" width="30" height="30" />
           <span>OhMyNote</span>
         </a>
-        <p>把想法留在自己的设备上。</p>
+        <p>把知识资产留在自己的设备。</p>
         <nav aria-label="页脚导航">
+          <a href="#audience">场景</a>
           <a href="#features">功能</a>
           <a href="#tech">技术栈</a>
           <a href="#data">数据</a>
