@@ -36,6 +36,7 @@
 
         <nav class="desktop-nav" aria-label="主导航">
           <a href="#features">功能</a>
+          <a href="#tech">技术栈</a>
           <a href="#data">数据</a>
           <a href="#download">下载</a>
           <a href="https://github.com/loveylwforever/personal-note-tauri" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -50,6 +51,7 @@
 
       <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
         <a href="#features">功能</a>
+        <a href="#tech">技术栈</a>
         <a href="#data">数据</a>
         <a href="#download">下载</a>
         <a href="https://github.com/loveylwforever/personal-note-tauri" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -62,7 +64,7 @@
           <div class="hero-copy">
             <p class="eyebrow">本地优先的桌面知识库</p>
             <h1>把想法留在<br />自己的设备上</h1>
-            <p class="hero-subtext">笔记、画布、任务与日记，离线可用，数据始终保存在你选择的本地目录。</p>
+            <p class="hero-subtext">笔记、画布、任务与日记，离线可用，数据始终属于你。</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#download">下载应用</a>
               <a class="button button-secondary" href="#features">了解功能</a>
@@ -124,6 +126,43 @@ assets/</code></pre>
               <h3>需要时再上锁</h3>
               <p>应用锁、加密笔记、PIN 保险库、整库加密与加密备份都可以按你的习惯开启。</p>
               <div class="tech-line">PBKDF2-SHA256　AES-GCM-256</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tech" id="tech">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <h2>技术栈组成</h2>
+            <p>桌面外壳、界面状态、编辑画布和本地数据，各自有清晰边界。</p>
+          </div>
+
+          <figure class="tech-shot" data-reveal>
+            <img src="assets/tech-shot.webp" alt="OhMyNote 无限画布中的思维导图编辑界面" width="1800" height="1068" loading="lazy" />
+            <figcaption>无限画布与思维导图共用一套渲染和持久化机制。</figcaption>
+          </figure>
+
+          <div class="tech-layers" data-reveal>
+            <article class="tech-layer">
+              <h3>桌面外壳</h3>
+              <p>Tauri 2 与 Rust 负责窗口、托盘、文件访问和 SQLite 命令。</p>
+              <div class="tech-tags"><span>Tauri 2</span><span>Rust</span><span>rusqlite</span></div>
+            </article>
+            <article class="tech-layer">
+              <h3>界面与状态</h3>
+              <p>React 19、TypeScript 严格模式和 Zustand 管理多标签工作区。</p>
+              <div class="tech-tags"><span>React 19</span><span>TypeScript</span><span>Zustand</span><span>Vite</span></div>
+            </article>
+            <article class="tech-layer">
+              <h3>编辑与画布</h3>
+              <p>Lexical 处理 Markdown 笔记，Drawnix 与 Plait 承载画布和导图。</p>
+              <div class="tech-tags"><span>Lexical</span><span>Drawnix</span><span>Plait</span></div>
+            </article>
+            <article class="tech-layer">
+              <h3>本地数据与安全</h3>
+              <p>Markdown、JSON 与 SQLite 落盘，PBKDF2 和 AES-GCM 用于可选加密。</p>
+              <div class="tech-tags"><span>Markdown</span><span>SQLite</span><span>PBKDF2</span><span>AES-GCM</span></div>
             </article>
           </div>
         </div>
@@ -200,6 +239,7 @@ assets/</code></pre>
         <p>把想法留在自己的设备上。</p>
         <nav aria-label="页脚导航">
           <a href="#features">功能</a>
+          <a href="#tech">技术栈</a>
           <a href="#data">数据</a>
           <a href="https://github.com/loveylwforever/personal-note-tauri/releases" target="_blank" rel="noopener noreferrer">发布记录</a>
         </nav>

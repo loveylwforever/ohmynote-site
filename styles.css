@@ -504,6 +504,67 @@ button {
   font-size: 0.82rem;
 }
 
+.tech-shot {
+  margin: 0 0 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.tech-shot img {
+  width: 100%;
+  height: auto;
+}
+
+.tech-shot figcaption {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.tech-layers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+}
+
+.tech-layer {
+  border-top: 1px solid var(--line);
+  padding: 26px 0;
+}
+
+.tech-layer h3 {
+  margin: 0 0 10px;
+  font-size: 1.18rem;
+  letter-spacing: -0.02em;
+}
+
+.tech-layer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tech-tags span {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.78rem;
+}
+
 .workflow {
   background: var(--surface-2);
 }
@@ -771,6 +832,10 @@ button {
     padding: 78px 0;
   }
 
+  .tech-layers {
+    grid-template-columns: 1fr;
+  }
+
   .download-panel {
     grid-template-columns: 1fr;
     padding: 32px;
@@ -836,6 +901,14 @@ button {
 
   .bento-image-copy {
     padding: 24px;
+  }
+
+  .tech-shot figcaption {
+    padding: 12px 16px;
+  }
+
+  .tech-layer {
+    padding: 22px 0;
   }
 
   .workflow-scroll {
