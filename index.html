@@ -464,50 +464,52 @@
       <!-- Markdown styles -->
       <section class="section styles" id="styles">
         <div class="container">
-          <div class="styles-grid">
-            <div class="styles-copy" data-reveal>
+          <div class="section-head" data-reveal>
+            <div>
               <p class="eyebrow"><span>03</span> 排版风格</p>
               <h2>同一份 Markdown，<br />四种表达气质。</h2>
-              <p class="section-lead">
-                语法风格只改变标题、引用、代码块、表格与待办的表达方式，不改变内容本身，也不会污染 Markdown 源码。颜色自动跟随当前深浅主题与色板。
-              </p>
+            </div>
+            <p class="section-lead">
+              语法风格只改变标题、引用、代码块、表格与待办的表达方式，不改变内容本身，也不会污染 Markdown 源码。颜色自动跟随当前深浅主题与色板。
+            </p>
+          </div>
 
-              <div class="style-tabs" role="tablist" aria-label="选择 Markdown 风格">
-                <button class="style-tab" type="button" role="tab" id="style-tab-manuscript" aria-selected="false" aria-controls="stylePreview" data-style-tab="manuscript" tabindex="-1">
-                  <span class="style-tab-text">
-                    <span class="style-tab-name">手稿 <em>MANUSCRIPT</em></span>
-                    <span class="style-tab-desc">细线、克制、像写在纸上</span>
-                  </span>
-                  <span class="style-radio" aria-hidden="true"></span>
-                </button>
-                <button class="style-tab" type="button" role="tab" id="style-tab-magazine" aria-selected="false" aria-controls="stylePreview" data-style-tab="magazine" tabindex="-1">
-                  <span class="style-tab-text">
-                    <span class="style-tab-name">杂志 <em>EDITORIAL</em></span>
-                    <span class="style-tab-desc">衬线刊头与拉引言，适合长文</span>
-                  </span>
-                  <span class="style-radio" aria-hidden="true"></span>
-                </button>
-                <button class="style-tab" type="button" role="tab" id="style-tab-blueprint" aria-selected="false" aria-controls="stylePreview" data-style-tab="blueprint" tabindex="-1">
-                  <span class="style-tab-text">
-                    <span class="style-tab-name">蓝图 <em>BLUEPRINT</em></span>
-                    <span class="style-tab-desc">外框、硬线与网格，像工程图纸</span>
-                  </span>
-                  <span class="style-radio" aria-hidden="true"></span>
-                </button>
-                <button class="style-tab is-active" type="button" role="tab" id="style-tab-soft" aria-selected="true" aria-controls="stylePreview" data-style-tab="soft">
-                  <span class="style-tab-text">
-                    <span class="style-tab-name">柔光 <em>SOFT GRADIENT</em></span>
-                    <span class="style-tab-desc">多色渐变从左侧铺开，向右逐渐淡去</span>
-                  </span>
-                  <span class="style-radio" aria-hidden="true"></span>
-                </button>
-              </div>
+          <div class="styles-grid">
+            <div class="style-tabs" role="tablist" aria-label="选择 Markdown 风格" data-reveal>
+              <button class="style-tab is-active" type="button" role="tab" id="style-tab-manuscript" aria-selected="true" aria-controls="stylePreview" data-style-tab="manuscript">
+                <span class="style-tab-text">
+                  <span class="style-tab-name">手稿 <em>MANUSCRIPT</em></span>
+                  <span class="style-tab-desc">细线、克制、像写在纸上</span>
+                </span>
+                <span class="style-radio" aria-hidden="true"></span>
+              </button>
+              <button class="style-tab" type="button" role="tab" id="style-tab-magazine" aria-selected="false" aria-controls="stylePreview" data-style-tab="magazine" tabindex="-1">
+                <span class="style-tab-text">
+                  <span class="style-tab-name">杂志 <em>EDITORIAL</em></span>
+                  <span class="style-tab-desc">衬线刊头与拉引言，适合长文</span>
+                </span>
+                <span class="style-radio" aria-hidden="true"></span>
+              </button>
+              <button class="style-tab" type="button" role="tab" id="style-tab-blueprint" aria-selected="false" aria-controls="stylePreview" data-style-tab="blueprint" tabindex="-1">
+                <span class="style-tab-text">
+                  <span class="style-tab-name">蓝图 <em>BLUEPRINT</em></span>
+                  <span class="style-tab-desc">外框、硬线与网格，像工程图纸</span>
+                </span>
+                <span class="style-radio" aria-hidden="true"></span>
+              </button>
+              <button class="style-tab" type="button" role="tab" id="style-tab-soft" aria-selected="false" aria-controls="stylePreview" data-style-tab="soft" tabindex="-1">
+                <span class="style-tab-text">
+                  <span class="style-tab-name">柔光 <em>SOFT GRADIENT</em></span>
+                  <span class="style-tab-desc">多色渐变从左侧铺开，向右逐渐淡去</span>
+                </span>
+                <span class="style-radio" aria-hidden="true"></span>
+              </button>
             </div>
 
             <div class="styles-stage" data-reveal style="--delay: 100ms">
-              <div class="style-preview gradient-frame" id="stylePreview" role="tabpanel" aria-labelledby="style-tab-soft" data-style-preview="soft">
+              <div class="style-preview gradient-frame" id="stylePreview" role="tabpanel" aria-labelledby="style-tab-manuscript" data-style-preview="manuscript">
                 <div class="pv-head">
-                  <span class="pv-kicker" data-preview-kicker>柔光 · SOFT GRADIENT</span>
+                  <span class="pv-kicker" data-preview-kicker>手稿 · MANUSCRIPT</span>
                   <span class="pv-note">仅作用于语法层</span>
                 </div>
                 <div class="pv-body">
@@ -525,8 +527,8 @@
                     <li>继续打磨细节</li>
                   </ul>
                 </div>
+                <p class="preview-caption"><span class="live-dot" aria-hidden="true"></span>点击左侧风格，实时预览同一段 Markdown 的变化</p>
               </div>
-              <p class="preview-caption"><span class="live-dot" aria-hidden="true"></span>点击左侧风格，实时预览同一段 Markdown 的变化</p>
             </div>
           </div>
 

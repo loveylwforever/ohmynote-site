@@ -60,7 +60,7 @@
 
   --max: 1080px;
   --section-y: clamp(54px, 6vw, 84px);
-  --header-h: 56px;
+  --header-h: 50px;
   --radius: 12px;
   --radius-xs: 6px;
   --radius-pill: 999px;
@@ -1799,31 +1799,27 @@ pre {
 .styles-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  align-items: center;
+  align-items: stretch;
   gap: clamp(28px, 4vw, 48px);
-}
-
-.styles-copy .section-lead {
-  max-width: none;
-  margin-top: 12px;
-  font-size: 13.6px;
-  line-height: 1.76;
 }
 
 .style-tabs {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 18px;
+  height: 100%;
+  min-width: 0;
 }
 
 .style-tab {
   display: flex;
+  flex: 1 1 0;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   width: 100%;
-  padding: 10px 12px;
+  min-height: 0;
+  padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface-glass);
@@ -1890,10 +1886,14 @@ pre {
 }
 
 .styles-stage {
+  display: flex;
   min-width: 0;
 }
 
 .style-preview {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   background: var(--surface-glass);
@@ -1928,6 +1928,7 @@ pre {
 }
 
 .pv-body {
+  flex: 1;
   min-height: 340px;
   padding: 20px 24px 24px;
   transition: background-color 260ms ease;
@@ -2400,9 +2401,13 @@ pre {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 10px 2px 0;
+  margin: 0;
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-2) 32%, transparent);
   color: var(--muted-2);
   font-size: 11px;
+  line-height: 1.5;
 }
 
 .styles-proof {
@@ -3085,11 +3090,19 @@ pre {
 
   .styles-grid {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 16px;
   }
 
-  .styles-copy .section-lead {
-    max-width: 58ch;
+  .style-tabs {
+    height: auto;
+  }
+
+  .style-tab {
+    flex: 0 0 auto;
+  }
+
+  .styles-stage {
+    display: block;
   }
 
   .local-grid {
@@ -3179,7 +3192,7 @@ pre {
 
 @media (max-width: 720px) {
   :root {
-    --header-h: 54px;
+    --header-h: 50px;
   }
 
   .container {
@@ -3317,7 +3330,7 @@ pre {
   }
 
   .style-tab {
-    padding: 12px 13px;
+    padding: 11px 13px;
   }
 
   .pv-body {
