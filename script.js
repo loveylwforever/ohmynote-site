@@ -5,7 +5,7 @@
   const menuToggle = document.getElementById("menuToggle");
   const mobileNav = document.getElementById("mobileNav");
   const showcase = document.querySelector(".hero-showcase");
-  const showcasePanels = Array.from(document.querySelectorAll("[data-showcase-panel]"));
+  const themeShots = Array.from(document.querySelectorAll("img[data-light][data-dark]"));
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
   const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const THEME_KEY = "ohmynote-site-theme";
@@ -16,13 +16,12 @@
     return root.dataset.theme || (darkQuery.matches ? "dark" : "light");
   }
 
-  // 只给当前激活的主题/视图加载一张截图,避免隐藏图片拖慢首屏。
-  function syncShowcaseImages() {
+  // 所有主题截图（展示窗与设置界面）都只加载当前主题的一张,避免暗色下刺眼或重复下载。
+  function syncThemeImages() {
     const useDark = effectiveTheme() === "dark";
-    showcasePanels.forEach((panel) => {
-      if (!panel.classList.contains("is-active")) return;
-      const img = panel.querySelector("img.shot");
-      if (!img) return;
+    themeShots.forEach((img) => {
+      const panel = img.closest("[data-showcase-panel]");
+      if (panel && !panel.classList.contains("is-active")) return;
       const nextSrc = useDark ? img.dataset.dark : img.dataset.light;
       if (nextSrc && img.getAttribute("src") !== nextSrc) img.setAttribute("src", nextSrc);
     });
@@ -36,7 +35,7 @@
   }
 
   syncThemeLabel();
-  syncShowcaseImages();
+  syncThemeImages();
 
   themeToggle?.addEventListener("click", () => {
     const next = effectiveTheme() === "dark" ? "light" : "dark";
@@ -47,13 +46,13 @@
       // 隐私模式下无法持久化时，本次访问内仍然生效。
     }
     syncThemeLabel();
-    syncShowcaseImages();
+    syncThemeImages();
   });
 
   darkQuery.addEventListener?.("change", () => {
     if (!root.dataset.theme) {
       syncThemeLabel();
-      syncShowcaseImages();
+      syncThemeImages();
     }
   });
 
@@ -141,7 +140,7 @@
     tabAttr: "showcaseTab",
     panelAttr: "showcasePanel",
     onChange() {
-      syncShowcaseImages();
+      syncThemeImages();
     },
   });
 
