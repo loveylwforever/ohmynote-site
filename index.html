@@ -4,280 +4,724 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>OhMyNote - 本地优先的专业知识工作台</title>
+    <title>OhMyNote — 把知识留在自己的电脑 | 本地优先的桌面知识工作台</title>
     <meta
       name="description"
-      content="OhMyNote 是面向研究者、写作者与项目推进者的本地优先桌面知识工作台。笔记、画布、任务与日记离线可用，数据完整保存在自己的电脑上。"
+      content="OhMyNote 是一款本地优先的桌面知识工作台：笔记、无限画布、任务、日历与日记，都保存在属于你的同一个本地文件夹里。纯 Markdown、离线可用、无需注册，支持 macOS、Windows 与 Linux。"
     />
+    <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f0d" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://loveylwforever.github.io/ohmynote-site/" />
+
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://loveylwforever.github.io/ohmynote-site/" />
-    <meta property="og:title" content="OhMyNote - 本地优先的专业知识工作台" />
+    <meta property="og:title" content="OhMyNote — 把知识，留在自己的电脑" />
     <meta
       property="og:description"
-      content="为研究者、写作者与项目推进者打造。本地知识笔记离线可用，数据由你掌控。"
+      content="本地优先的桌面知识工作台。笔记、画布、任务与日记生长在同一个本地文件夹里；没有账号，没有云端依赖。"
     />
-    <meta property="og:image" content="https://loveylwforever.github.io/ohmynote-site/assets/hero.jpg" />
+    <meta property="og:image" content="https://loveylwforever.github.io/ohmynote-site/assets/showcase-note-light.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:description" content="为研究者、写作者与项目推进者打造。本地知识笔记离线可用，数据由你掌控。" />
-    <meta name="twitter:image" content="https://loveylwforever.github.io/ohmynote-site/assets/hero.jpg" />
+    <meta name="twitter:title" content="OhMyNote — 把知识，留在自己的电脑" />
+    <meta
+      name="twitter:description"
+      content="本地优先的桌面知识工作台。纯 Markdown、离线可用、无需注册。"
+    />
+    <meta name="twitter:image" content="https://loveylwforever.github.io/ohmynote-site/assets/showcase-note-light.webp" />
+
     <link rel="icon" href="assets/app-icon.png" />
-    <link rel="preload" href="assets/hero.jpg" as="image" />
+    <link rel="apple-touch-icon" href="assets/app-icon.png" />
+    <link rel="preload" href="assets/showcase-note-light.webp" as="image" type="image/webp" />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("ohmynote-site-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (_) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
     <script src="script.js" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "OhMyNote",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "macOS, Windows, Linux",
+        "description": "本地优先的桌面知识工作台：纯 Markdown 笔记、无限画布、任务、日历与日记，数据完整保存在本地文件夹。",
+        "url": "https://loveylwforever.github.io/ohmynote-site/",
+        "downloadUrl": "https://github.com/loveylwforever/ohmynote-site/releases/latest",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
 
-    <header class="site-header">
+    <header class="site-header" id="siteHeader">
       <div class="container nav-inner">
         <a class="brand" href="#top" aria-label="OhMyNote 首页">
           <img src="assets/app-icon.png" alt="" width="34" height="34" />
-          <span>OhMyNote</span>
+          <span class="brand-name">OhMyNote</span>
+          <span class="brand-sub">本地知识工作台</span>
         </a>
 
         <nav class="desktop-nav" aria-label="主导航">
-          <a href="#audience">场景</a>
           <a href="#features">功能</a>
-          <a href="#tech">技术栈</a>
-          <a href="#data">数据</a>
-          <a href="#download">下载</a>
-          <a href="https://github.com/loveylwforever/personal-note-tauri" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#workflow">工作流</a>
+          <a href="#styles">排版风格</a>
+          <a href="#local">本地优先</a>
+          <a href="#faq">问答</a>
+          <a href="https://github.com/loveylwforever/ohmynote-site" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
 
         <div class="nav-actions">
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题">浅色</button>
-          <a class="button button-primary button-small" href="#download">下载应用</a>
-          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav">菜单</button>
+          <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z" />
+            </svg>
+          </button>
+          <a class="button button-primary button-small nav-download" href="#download">免费下载</a>
+          <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="打开导航菜单">
+            <svg class="icon menu-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            <svg class="icon menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
         </div>
       </div>
 
       <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
-        <a href="#audience">场景</a>
         <a href="#features">功能</a>
-        <a href="#tech">技术栈</a>
-        <a href="#data">数据</a>
-        <a href="#download">下载</a>
-        <a href="https://github.com/loveylwforever/personal-note-tauri" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#workflow">工作流</a>
+        <a href="#styles">排版风格</a>
+        <a href="#local">本地优先</a>
+        <a href="#faq">问答</a>
+        <a href="https://github.com/loveylwforever/ohmynote-site" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="button button-primary mobile-nav-cta" href="#download">免费下载</a>
       </nav>
     </header>
 
     <main id="main">
+      <!-- Hero -->
       <section class="hero" id="top">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">本地优先的知识工作台</p>
-            <h1>把知识资产<br />留在自己的电脑</h1>
-            <p class="hero-subtext">为研究者、写作者与项目推进者打造。本地知识笔记离线可用，数据由你掌控。</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#download">下载应用</a>
-              <a class="button button-secondary" href="#features">了解功能</a>
-            </div>
-          </div>
-          <div class="hero-showcase">
-            <div class="hero-visual">
-              <img src="assets/hero.jpg" alt="OhMyNote 全能工作台首页界面" width="1800" height="1068" fetchpriority="high" />
-            </div>
-            <div class="hero-notes" aria-label="工作台功能标注">
-              <p class="hero-note hero-note-top"><strong>多载体工作区</strong><span>笔记 / 画布 / 任务</span></p>
-              <p class="hero-note hero-note-right"><strong>本地优先</strong><span>目录清晰可迁移</span></p>
-              <p class="hero-note hero-note-bottom-left"><strong>统一检索</strong><span>标题 / 正文 / 任务</span></p>
-              <p class="hero-note hero-note-bottom-right"><strong>按需加密</strong><span>PIN 保险库 / 加密备份</span></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="proof-strip" aria-label="平台与数据特性">
-        <div class="container proof-grid">
-          <div><span class="proof-label">适用平台</span><span class="proof-value">macOS / Windows / Linux</span></div>
-          <div><span class="proof-label">账户体系</span><span class="proof-value">无需注册</span></div>
-          <div><span class="proof-label">运行状态</span><span class="proof-value">离线可用</span></div>
-          <div><span class="proof-label">数据位置</span><span class="proof-value">本地目录</span></div>
-        </div>
-      </section>
-
-      <section class="section audience" id="audience">
-        <div class="container audience-grid">
-          <div class="audience-intro" data-reveal>
-            <h2>为持续的知识工作而设计</h2>
-            <p>从资料收集到任务复盘，OhMyNote 覆盖需要长期积累的工作路径。</p>
-          </div>
-          <div class="audience-list" data-reveal>
-            <article class="audience-row">
-              <h3>研究与资料整理</h3>
-              <p>导入 Markdown 与网页内容，保留原始文件，按目录长期归档。</p>
-            </article>
-            <article class="audience-row">
-              <h3>写作与内容生产</h3>
-              <p>富文本与源码双模式编辑，表格、代码块与图片随文档保存。</p>
-            </article>
-            <article class="audience-row">
-              <h3>项目推进与复盘</h3>
-              <p>清单、看板、四象限与甘特图共用任务数据，日历统一呈现安排。</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section features" id="features">
+        <div class="hero-glow" aria-hidden="true"></div>
         <div class="container">
-          <div class="section-heading" data-reveal>
-            <h2>资料、想法与任务，保持上下文</h2>
-            <p>不同载体共用本地知识库，写作、画布、计划与复盘可以在同一处完成。</p>
+          <div class="hero-copy">
+            <p class="eyebrow-pill">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              本地优先 · 离线可用 · 无需注册
+            </p>
+            <h1>把知识，<br /><span class="gradient-text">留在自己的电脑。</span></h1>
+            <p class="hero-lead">
+              OhMyNote 是一个安静、完整的桌面知识工作台。笔记、画布、任务与日记，都生长在同一个属于你的文件夹里——没有账号，没有云端依赖，也没有订阅到期。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary button-large" href="#download">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+                免费下载
+              </a>
+              <a class="button button-secondary button-large" href="#features">
+                看看它能做什么
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
+              </a>
+            </div>
+            <p class="hero-meta">
+              <span>macOS · Windows · Linux</span>
+              <span class="meta-sep" aria-hidden="true"></span>
+              <span>安装即用，数据始终在本地</span>
+            </p>
+          </div>
+
+          <div class="hero-showcase" data-reveal>
+            <div class="showcase-controls">
+              <span class="showcase-label"><span class="live-dot" aria-hidden="true"></span>真实应用界面</span>
+              <div class="showcase-tabs" role="tablist" aria-label="切换产品界面预览">
+                <button class="showcase-tab is-active" type="button" role="tab" id="showcase-tab-note" aria-selected="true" aria-controls="showcase-panel-note" data-showcase-tab="note">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
+                  笔记
+                </button>
+                <button class="showcase-tab" type="button" role="tab" id="showcase-tab-tasks" aria-selected="false" aria-controls="showcase-panel-tasks" data-showcase-tab="tasks" tabindex="-1">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5" /><rect x="14" y="4" width="7" height="10" rx="1.5" /><path d="M14 18h7" /></svg>
+                  任务
+                </button>
+                <button class="showcase-tab" type="button" role="tab" id="showcase-tab-canvas" aria-selected="false" aria-controls="showcase-panel-canvas" data-showcase-tab="canvas" tabindex="-1">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2" /><circle cx="18" cy="9" r="2.2" /><circle cx="10" cy="18" r="2.2" /><path d="m8 7 8 1.2M15.6 10.6 11.3 16.2" /></svg>
+                  无限画布
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-window gradient-frame">
+              <div class="showcase-stage">
+                <div class="showcase-panel is-active" id="showcase-panel-note" role="tabpanel" aria-labelledby="showcase-tab-note" data-showcase-panel="note">
+                  <img class="shot shot-light" src="assets/showcase-note-light.webp" alt="OhMyNote 笔记界面：柔光排版风格、文件树、悬浮目录与底部工具栏" width="1800" height="1125" fetchpriority="high" decoding="async" />
+                  <img class="shot shot-dark" src="assets/showcase-note-dark.webp" alt="OhMyNote 笔记界面深色主题" width="1800" height="1125" decoding="async" />
+                </div>
+                <div class="showcase-panel" id="showcase-panel-tasks" role="tabpanel" aria-labelledby="showcase-tab-tasks" data-showcase-panel="tasks" aria-hidden="true">
+                  <img class="shot shot-light" src="assets/showcase-tasks-light.webp" alt="OhMyNote 任务看板界面：待办、进行中与已完成三列" width="1800" height="1125" decoding="async" />
+                  <img class="shot shot-dark" src="assets/showcase-tasks-dark.webp" alt="OhMyNote 任务看板界面深色主题" width="1800" height="1125" decoding="async" />
+                </div>
+                <div class="showcase-panel" id="showcase-panel-canvas" role="tabpanel" aria-labelledby="showcase-tab-canvas" data-showcase-panel="canvas" aria-hidden="true">
+                  <img class="shot shot-light" src="assets/showcase-canvas-light.webp" alt="OhMyNote 无限画布：由 Mermaid 流程图生成的可编辑图形" width="1800" height="1125" decoding="async" />
+                  <img class="shot shot-dark" src="assets/showcase-canvas-dark.webp" alt="OhMyNote 无限画布深色主题" width="1800" height="1125" decoding="async" />
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card float-card-a" aria-hidden="true">
+              <span class="float-icon">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+              </span>
+              <span><strong>纯 Markdown</strong><small>任何编辑器都能打开</small></span>
+            </div>
+            <div class="float-card float-card-b" aria-hidden="true">
+              <span class="live-dot"></span>
+              <span><strong>本地文件夹</strong><small>断网也能完整使用</small></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proof strip -->
+      <section class="proof-strip" aria-label="产品特性概览">
+        <div class="container proof-grid">
+          <div class="proof-item">
+            <span class="proof-label">LOCAL MARKDOWN</span>
+            <strong>文件即笔记</strong>
+            <span class="proof-desc">真实目录 + 纯文本，随时可带走</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-label">OFFLINE FIRST</span>
+            <strong>离线可用</strong>
+            <span class="proof-desc">不联网也能完整工作</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-label">PLUGIN WORKSPACE</span>
+            <strong>按需扩展</strong>
+            <span class="proof-desc">只安装真正用得到的工具</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-label">ENCRYPTION</span>
+            <strong>可选加密</strong>
+            <span class="proof-desc">应用锁、单篇与整库加密</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="eyebrow"><span>01</span> 核心能力</p>
+              <h2>写作、收集、计划与复盘，<br />不必东拼西凑。</h2>
+            </div>
+            <p class="section-lead">
+              把高频能力收进同一个本地工作区，却不让界面变得拥挤。核心只有笔记，其他能力按需生长。
+            </p>
           </div>
 
           <div class="bento">
-            <article class="bento-cell bento-image" data-reveal>
-              <img src="assets/app-task.webp" alt="OhMyNote 新建任务界面" width="1800" height="1068" loading="lazy" />
-              <div class="bento-image-copy">
-                <h3>从资料到行动，保持上下文</h3>
-                <p>笔记、画布与任务在同一知识库中相互连接，状态、日期与重复规则可直接设定。</p>
+            <article class="bento-card card-writing" data-reveal>
+              <div class="card-copy">
+                <p class="card-tag"><span class="tag-dot tag-warm"></span>写作 · Markdown</p>
+                <h3>写作时，安静得只剩正文。</h3>
+                <p>
+                  富文本与 Markdown 源码一键切换，内容始终保存为纯文本。表格、待办、代码高亮、附件与悬浮目录都在顺手的位置；选中文字，格式菜单才出现。
+                </p>
+              </div>
+              <div class="editor-mock" aria-hidden="true">
+                <div class="mock-bar">
+                  <span class="mock-dots"><i></i><i></i><i></i></span>
+                  <span class="mock-file">本地优先的笔记系统.md</span>
+                  <span class="mock-chip">⌘ K 搜索</span>
+                </div>
+                <div class="mock-doc">
+                  <div class="mock-doc-title">把复杂留给自己</div>
+                  <p class="mock-doc-text">好的工具应该安静地待在后台，而不是把你的思考锁进它的服务器。</p>
+                  <div class="mock-table">
+                    <span>日常需求</span><span>以前的做法</span><span>现在</span>
+                    <b>记录灵感</b><b>打开网页等待同步</b><b>⌘ ⇧ N 直接捕获</b>
+                    <b>整理脉络</b><b>复制到另一个软件</b><b>同一标签页打开画布</b>
+                  </div>
+                  <div class="mock-checks">
+                    <span class="mock-check is-done">富文本与源码随时切换</span>
+                    <span class="mock-check is-done">内容自动保存为 Markdown</span>
+                    <span class="mock-check">继续整理今年的阅读笔记</span>
+                  </div>
+                </div>
+                <div class="mock-toolbar">
+                  <span>⌘ 源码</span><span>页宽</span><span>导出</span>
+                </div>
+              </div>
+              <div class="chip-row">
+                <span>双模式编辑</span><span>斜杠命令</span><span>3 档页宽</span><span>PDF · HTML 导出</span>
               </div>
             </article>
 
-            <article class="bento-cell bento-folder" data-reveal>
-              <h3>文件结构清晰，迁移不依赖服务</h3>
-              <p>笔记为 Markdown，画布为本地文件，附件按目录保存。复制目录即可完成迁移。</p>
-              <pre class="folder-tree" aria-label="知识库目录示例"><code>workspace.json
-notes/
-canvases/
-databases/
-journals/
-assets/</code></pre>
-            </article>
-
-            <article class="bento-cell bento-tasks" data-reveal>
-              <h3>覆盖规划与复盘的多种视图</h3>
-              <p>清单、看板、四象限、甘特图与统计视图共用同一份任务数据。</p>
-              <div class="keyword-row" aria-label="任务能力">
-                <span>自定义状态</span>
-                <span>重复规则</span>
-                <span>截止日期</span>
+            <article class="bento-card card-clip" data-reveal style="--delay: 80ms">
+              <div class="card-copy">
+                <p class="card-tag"><span class="tag-dot tag-blue"></span>网页剪藏</p>
+                <h3>看到好文章，顺手收进知识库。</h3>
+                <p>
+                  粘贴链接，自动提取标题与正文。先在整理台对照原文，再保存为干净的 Markdown；图片也能离线保存，文章不再随原网页消失。
+                </p>
+              </div>
+              <div class="clip-mock" aria-hidden="true">
+                <div class="clip-url">
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+                  <span>https://example.com/essay</span>
+                  <i class="clip-go">剪藏</i>
+                </div>
+                <div class="clip-arrow">
+                  <span></span>
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
+                </div>
+                <div class="clip-doc">
+                  <div class="clip-doc-head">
+                    <span class="clip-md">MD</span>
+                    <span>文章标题与正文已整理</span>
+                    <span class="clip-badge">预览 ⇄ Markdown</span>
+                  </div>
+                  <div class="clip-line clip-line-title"></div>
+                  <div class="clip-line"></div>
+                  <div class="clip-line w-86"></div>
+                  <div class="clip-line w-70"></div>
+                  <div class="clip-assets">
+                    <span>正文已清理</span><span>图片已离线保存</span><span>存入「研究」</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chip-row">
+                <span>正文提取</span><span>对照预览</span><span>离线图片</span>
               </div>
             </article>
 
-            <article class="bento-cell bento-vault" data-reveal>
-              <h3>敏感内容可按需加密</h3>
-              <p>应用锁、加密笔记、PIN 保险库、整库加密与加密备份按使用习惯开启。</p>
-              <div class="tech-line">PBKDF2-SHA256　AES-GCM-256</div>
+            <article class="bento-card card-tasks" data-reveal>
+              <div class="card-copy">
+                <p class="card-tag"><span class="tag-dot tag-teal"></span>任务 · 日历 · 专注</p>
+                <h3>让计划，落到今天。</h3>
+                <p>
+                  清单、看板、四象限、甘特图与统计共用同一份任务数据。重复任务按规则出现，截止时间与标签清晰可见，番茄钟帮你把注意力放回当下。
+                </p>
+              </div>
+              <div class="mini-board" aria-hidden="true">
+                <div class="mini-col">
+                  <div class="mini-col-head"><span class="dot-amber"></span>待办 <em>2</em></div>
+                  <div class="mini-card">
+                    <strong>整理本周阅读笔记</strong>
+                    <span class="mini-meta">12 月 22 日</span>
+                  </div>
+                  <div class="mini-card">
+                    <strong>规划画布里的年度方向</strong>
+                    <span class="mini-meta">灵感</span>
+                  </div>
+                </div>
+                <div class="mini-col">
+                  <div class="mini-col-head"><span class="dot-blue"></span>进行中 <em>1</em></div>
+                  <div class="mini-card">
+                    <strong>完成官网首页文案</strong>
+                    <span class="mini-meta">今天 14:00 · 灵感</span>
+                  </div>
+                </div>
+                <div class="mini-col mini-col-muted">
+                  <div class="mini-col-head"><span class="dot-green"></span>已完成 <em>1</em></div>
+                  <div class="mini-card mini-card-done">
+                    <strong>导出年度笔记备份</strong>
+                    <span class="mini-meta">12 月 18 日</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chip-row">
+                <span>6 种视图</span><span>重复任务</span><span>番茄钟</span>
+              </div>
+            </article>
+
+            <article class="bento-card card-canvas" data-reveal style="--delay: 80ms">
+              <div class="card-copy">
+                <p class="card-tag"><span class="tag-dot tag-violet"></span>无限画布</p>
+                <h3>想不清楚的事，铺开来看。</h3>
+                <p>
+                  画布是可安装插件，<code>.drawnix</code> 与笔记存放在同一棵目录里。形状、文字、连线与样式面板一应俱全，还能把 Mermaid 流程图或 Markdown 大纲直接变成可编辑图形。
+                </p>
+              </div>
+              <div class="graph-mock" aria-hidden="true">
+                <svg viewBox="0 0 420 190" role="presentation">
+                  <defs>
+                    <linearGradient id="graphLine" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#d98b67" />
+                      <stop offset="52%" stop-color="#8fa77a" />
+                      <stop offset="100%" stop-color="#7e9ed6" />
+                    </linearGradient>
+                  </defs>
+                  <path class="graph-link" d="M92 50 C 130 50, 130 82, 168 82" />
+                  <path class="graph-link" d="M92 138 C 130 138, 130 108, 168 108" />
+                  <path class="graph-link" d="M270 84 C 304 84, 300 48, 334 48" />
+                  <path class="graph-link" d="M270 108 C 304 108, 300 140, 334 140" />
+                  <g class="graph-node node-warm">
+                    <rect x="12" y="30" width="80" height="40" rx="9" />
+                    <text x="52" y="55">网页剪藏</text>
+                  </g>
+                  <g class="graph-node node-warm">
+                    <rect x="12" y="118" width="80" height="40" rx="9" />
+                    <text x="52" y="143">快速捕获</text>
+                  </g>
+                  <g class="graph-node node-green node-main">
+                    <rect x="168" y="70" width="102" height="52" rx="11" />
+                    <text x="219" y="92">本地知识库</text>
+                    <text class="graph-sub" x="219" y="109">Markdown + 文件树</text>
+                  </g>
+                  <g class="graph-node node-green">
+                    <rect x="334" y="28" width="74" height="40" rx="9" />
+                    <text x="371" y="53">无限画布</text>
+                  </g>
+                  <g class="graph-node node-blue">
+                    <rect x="334" y="120" width="74" height="40" rx="9" />
+                    <text x="371" y="145">任务日历</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="chip-row">
+                <span>形状与连线</span><span>Mermaid 转画布</span><span>自动保存</span>
+              </div>
+            </article>
+
+            <article class="bento-card card-plugins" data-reveal style="--delay: 160ms">
+              <div class="card-copy">
+                <p class="card-tag"><span class="tag-dot tag-sage"></span>插件化工作台</p>
+                <h3>核心极简，能力按需生长。</h3>
+                <p>
+                  笔记始终是唯一核心。画布、任务、日历、日记、书签、联系人、文件库与密码库，需要时安装即可；卸载插件也不会删除已有数据。
+                </p>
+              </div>
+              <div class="plugin-cloud" aria-label="可安装插件">
+                <span><i class="p-dot p-warm"></i>无限画布</span>
+                <span><i class="p-dot p-blue"></i>任务</span>
+                <span><i class="p-dot p-teal"></i>日历</span>
+                <span><i class="p-dot p-sage"></i>日记</span>
+                <span><i class="p-dot p-gold"></i>书签</span>
+                <span><i class="p-dot p-violet"></i>联系人</span>
+                <span><i class="p-dot p-blue"></i>文件库</span>
+                <span><i class="p-dot p-warm"></i>密码库</span>
+                <span><i class="p-dot p-teal"></i>网页剪藏</span>
+                <span><i class="p-dot p-sage"></i>总览统计</span>
+              </div>
+              <p class="plugin-note">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                卸载插件不会删除已有文件
+              </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section workflow" aria-labelledby="workflow-title">
+      <!-- Workflow -->
+      <section class="workflow-band" id="workflow">
         <div class="container">
-          <h2 id="workflow-title" data-reveal>从收集到复盘，形成完整闭环</h2>
-          <div class="workflow-scroll" data-reveal>
-            <article class="workflow-item">
-              <h3>收集</h3>
-              <p>快速捕获把片段写入笔记、任务或当日日记。</p>
-            </article>
-            <article class="workflow-item">
-              <h3>整理</h3>
-              <p>在画布与思维导图中建立关系，让资料形成结构。</p>
-            </article>
-            <article class="workflow-item">
-              <h3>计划</h3>
-              <p>任务按状态、优先级与时间排布，日历统一呈现。</p>
-            </article>
-            <article class="workflow-item">
-              <h3>检索</h3>
-              <p>全局搜索覆盖标题、正文、任务、书签与联系人。</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section tech" id="tech">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <h2>架构清晰，边界明确</h2>
-            <p>从桌面运行时到数据层，每一层都可以独立维护与演进。</p>
-          </div>
-
-          <figure class="tech-shot" data-reveal>
-            <img src="assets/tech-shot.webp" alt="OhMyNote 无限画布中的思维导图编辑界面" width="1800" height="1068" loading="lazy" />
-            <figcaption>无限画布与思维导图共用一套渲染和持久化机制。</figcaption>
-          </figure>
-
-          <div class="tech-layers" data-reveal>
-            <article class="tech-layer">
-              <h3>桌面运行时</h3>
-              <p>Tauri 2 与 Rust 负责窗口、托盘、文件访问和 SQLite 命令。</p>
-              <div class="tech-tags"><span>Tauri 2</span><span>Rust</span><span>rusqlite</span></div>
-            </article>
-            <article class="tech-layer">
-              <h3>应用界面</h3>
-              <p>React 19、TypeScript 严格模式和 Zustand 管理多标签工作区。</p>
-              <div class="tech-tags"><span>React 19</span><span>TypeScript</span><span>Zustand</span><span>Vite</span></div>
-            </article>
-            <article class="tech-layer">
-              <h3>编辑引擎</h3>
-              <p>Lexical 处理 Markdown 笔记，Drawnix 与 Plait 承载画布和导图。</p>
-              <div class="tech-tags"><span>Lexical</span><span>Drawnix</span><span>Plait</span></div>
-            </article>
-            <article class="tech-layer">
-              <h3>数据与加密</h3>
-              <p>Markdown、JSON 与 SQLite 落盘，PBKDF2 和 AES-GCM 用于可选加密。</p>
-              <div class="tech-tags"><span>Markdown</span><span>SQLite</span><span>PBKDF2</span><span>AES-GCM</span></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section data" id="data">
-        <div class="container data-grid">
-          <div class="data-copy" data-reveal>
-            <h2>数据完整保存在本地</h2>
-            <p>OhMyNote 不要求账号，也不依赖云端服务。你指定本地存储目录，应用只在该目录内读写。断网时，核心功能保持可用。</p>
-            <p>隐私保护是默认状态。迁移到另一台电脑时复制目录即可；需要更强保护时再开启加密。数据所有权始终明确。</p>
-          </div>
-          <div class="data-panel" data-reveal>
-            <div class="data-panel-head">
-              <img src="assets/app-icon.png" alt="" width="28" height="28" />
-              <span>存储根目录</span>
+          <div class="section-head section-head-center" data-reveal>
+            <div>
+              <p class="eyebrow eyebrow-center"><span>02</span> 工作流</p>
+              <h2>从一条信息，到一次复盘。</h2>
             </div>
-            <ul class="data-list">
-              <li><span>workspace.json</span><span>目录结构</span></li>
-              <li><span>notes</span><span>Markdown 笔记</span></li>
-              <li><span>tasks.db</span><span>本地任务库</span></li>
-              <li><span>events.json</span><span>日历事件</span></li>
-              <li><span>vault.json.enc</span><span>加密保险库</span></li>
-            </ul>
-            <p class="data-footnote">浏览器中也提供独立虚拟空间，用于临时体验。</p>
+            <p class="section-lead section-lead-center">
+              一条自然的路径，不需要在几个应用之间来回复制粘贴。
+            </p>
+          </div>
+
+          <div class="workflow-grid">
+            <article class="workflow-step" data-reveal>
+              <div class="step-index">01</div>
+              <h3>捕捉 <span>Capture</span></h3>
+              <p>灵感、网页或临时想法，先放进同一个地方。全局搜索 <kbd>⌘ K</kbd> 随时找到任何内容，快速捕获 <kbd>⌘ ⇧ N</kbd> 直接写进笔记、任务或今日日记。</p>
+              <div class="step-tags"><span>⌘ K 搜索</span><span>⌘ ⇧ N 快速捕获</span></div>
+            </article>
+            <article class="workflow-step" data-reveal style="--delay: 70ms">
+              <div class="step-index">02</div>
+              <h3>整理 <span>Organize</span></h3>
+              <p>在真实文件夹里归档，用标签和置顶标记重点；需要展开思路时，打开无限画布把关系画出来，或让 Mermaid 直接生成结构图。</p>
+              <div class="step-tags"><span>真实文件树</span><span>标签与置顶</span><span>无限画布</span></div>
+            </article>
+            <article class="workflow-step" data-reveal style="--delay: 140ms">
+              <div class="step-index">03</div>
+              <h3>推进 <span>Execute</span></h3>
+              <p>把想做的事变成任务，用清单、看板或甘特图排好节奏；日历统一呈现任务、事件与日记，专注计时器陪你把一件事做完。</p>
+              <div class="step-tags"><span>多视图任务</span><span>统一日历</span><span>番茄钟</span></div>
+            </article>
+            <article class="workflow-step" data-reveal style="--delay: 210ms">
+              <div class="step-index">04</div>
+              <h3>交付 <span>Deliver</span></h3>
+              <p>用四套 Markdown 排版风格写清楚每一篇长文，按需调整页宽并导出 PDF 或 HTML；再用加密备份，把整个知识库稳稳收好。</p>
+              <div class="step-tags"><span>4 套排版风格</span><span>PDF · HTML</span><span>加密备份</span></div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section download" id="download">
-        <div class="container download-panel" data-reveal>
-          <div class="download-copy">
-            <h2>获取 OhMyNote</h2>
-            <p>支持 macOS、Windows 与 Linux。安装包与历史版本通过 GitHub Releases 发布。</p>
+      <!-- Markdown styles -->
+      <section class="section styles" id="styles">
+        <div class="container">
+          <div class="styles-grid">
+            <div class="styles-copy" data-reveal>
+              <p class="eyebrow"><span>03</span> 排版风格</p>
+              <h2>同一份 Markdown，<br />四种表达气质。</h2>
+              <p class="section-lead">
+                语法风格只改变标题、引用、代码块、表格与待办的表达方式，不改变内容本身，也不会污染 Markdown 源码。颜色自动跟随当前深浅主题与色板。
+              </p>
+
+              <div class="style-tabs" role="tablist" aria-label="选择 Markdown 风格">
+                <button class="style-tab" type="button" role="tab" id="style-tab-manuscript" aria-selected="false" aria-controls="stylePreview" data-style-tab="manuscript" tabindex="-1">
+                  <span class="style-tab-text">
+                    <span class="style-tab-name">手稿 <em>MANUSCRIPT</em></span>
+                    <span class="style-tab-desc">细线、克制、像写在纸上</span>
+                  </span>
+                  <span class="style-radio" aria-hidden="true"></span>
+                </button>
+                <button class="style-tab" type="button" role="tab" id="style-tab-magazine" aria-selected="false" aria-controls="stylePreview" data-style-tab="magazine" tabindex="-1">
+                  <span class="style-tab-text">
+                    <span class="style-tab-name">杂志 <em>EDITORIAL</em></span>
+                    <span class="style-tab-desc">衬线刊头与拉引言，适合长文</span>
+                  </span>
+                  <span class="style-radio" aria-hidden="true"></span>
+                </button>
+                <button class="style-tab" type="button" role="tab" id="style-tab-blueprint" aria-selected="false" aria-controls="stylePreview" data-style-tab="blueprint" tabindex="-1">
+                  <span class="style-tab-text">
+                    <span class="style-tab-name">蓝图 <em>BLUEPRINT</em></span>
+                    <span class="style-tab-desc">外框、硬线与网格，像工程图纸</span>
+                  </span>
+                  <span class="style-radio" aria-hidden="true"></span>
+                </button>
+                <button class="style-tab is-active" type="button" role="tab" id="style-tab-soft" aria-selected="true" aria-controls="stylePreview" data-style-tab="soft">
+                  <span class="style-tab-text">
+                    <span class="style-tab-name">柔光 <em>SOFT GRADIENT</em></span>
+                    <span class="style-tab-desc">多色渐变从左侧铺开，向右逐渐淡去</span>
+                  </span>
+                  <span class="style-radio" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="styles-stage" data-reveal style="--delay: 100ms">
+              <div class="style-preview gradient-frame" id="stylePreview" role="tabpanel" aria-labelledby="style-tab-soft" data-style-preview="soft">
+                <div class="pv-head">
+                  <span class="pv-kicker" data-preview-kicker>柔光 · SOFT GRADIENT</span>
+                  <span class="pv-note">仅作用于语法层</span>
+                </div>
+                <div class="pv-body">
+                  <div class="pv-title" data-preview-title>设计系统周记</div>
+                  <p class="pv-lead">好的排版让文字<strong>自然呼吸</strong>，用 <span class="pv-link">设计规范</span> 与 <code>renderNote()</code> 保持节奏。</p>
+                  <div class="pv-h2-row"><span class="pv-h2">核心原则</span><span class="pv-h2-tag">H2</span></div>
+                  <blockquote class="pv-quote">把复杂留给自己，把清晰留给读者。</blockquote>
+                  <div class="pv-table">
+                    <div class="pv-tr pv-tr-head"><span>风格</span><span>气质</span></div>
+                    <div class="pv-tr"><span>手稿</span><span>克制耐看</span></div>
+                    <div class="pv-tr"><span>柔光</span><span>轻盈通透</span></div>
+                  </div>
+                  <ul class="pv-checks">
+                    <li class="is-checked">统一语法风格</li>
+                    <li>继续打磨细节</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="preview-caption"><span class="live-dot" aria-hidden="true"></span>点击左侧风格，实时预览同一段 Markdown 的变化</p>
+            </div>
           </div>
-          <div class="download-actions">
-            <span class="platform-line">macOS / Windows / Linux</span>
-            <a class="button button-primary button-large" href="https://github.com/loveylwforever/personal-note-tauri/releases" target="_blank" rel="noopener noreferrer">下载应用</a>
+
+          <figure class="styles-proof gradient-frame" data-reveal>
+            <img src="assets/markdown-styles.webp" alt="OhMyNote 设置中的 Markdown 渲染界面：手稿、杂志、蓝图与柔光四套风格卡片及大预览" width="1500" height="1078" loading="lazy" decoding="async" />
+            <figcaption>
+              <span>真实设置界面</span>
+              在「设置 → Markdown 渲染」里一眼对比四套语法风格，切换后立即生效。
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Local first -->
+      <section class="local" id="local">
+        <div class="local-glow" aria-hidden="true"></div>
+        <div class="container local-grid">
+          <div class="local-copy" data-reveal>
+            <p class="eyebrow"><span>04</span> 本地优先</p>
+            <h2>数据不是被导出，<br />而是本来就属于你。</h2>
+            <p class="local-lead">
+              选一个本地文件夹作为知识库。笔记、附件、日记、事件与任务各自以清晰的结构落盘；没有账号，没有同步等待，也没有订阅到期后打不开的焦虑。
+            </p>
+            <ul class="local-points">
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                <span>笔记是纯 Markdown，画布是本地文件，目录结构一眼看懂</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                <span>复制整个文件夹，就完成了换机迁移；外部编辑器也能直接修改</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                <span>应用锁、单篇加密、PIN 密码库与整库加密，按需要开启</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                <span>支持 <code>.ohmynote</code> 加密备份，把整个知识库完整带走</span>
+              </li>
+            </ul>
+            <p class="local-quote">“十年后再打开，它依然是一堆你能读懂的文本文件。”</p>
+            <div class="tech-row" aria-label="技术栈">
+              <span>Tauri 2</span><span>Rust</span><span>React 19</span><span>SQLite</span><span>PBKDF2-SHA256</span><span>AES-GCM-256</span>
+            </div>
+          </div>
+
+          <div class="data-window gradient-frame" data-reveal style="--delay: 100ms">
+            <div class="data-head">
+              <span class="data-title">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+                我的知识库
+              </span>
+              <span class="data-pill">本地目录</span>
+            </div>
+            <pre class="file-tree" aria-label="知识库目录结构示例"><code><span class="ft-root">我的知识库/</span>
+├─ <span class="ft-dim">workspace.json</span>        <span class="ft-comment"># 知识库名称、置顶与界面偏好</span>
+├─ <span class="ft-dir">notes/</span>                <span class="ft-comment"># 真实目录，也就是文件树</span>
+│  ├─ <span class="ft-dir">产品与设计/</span>
+│  │  ├─ <span class="ft-md">本地优先的笔记系统.md</span>
+│  │  └─ <span class="ft-md">网页剪藏工作流.md</span>
+│  └─ <span class="ft-canvas">知识地图.drawnix</span>
+├─ <span class="ft-md">journals/2026-12-20.md</span>  <span class="ft-comment"># 日记与每日打卡</span>
+├─ <span class="ft-db">tasks/tasks.db</span>        <span class="ft-comment"># 任务、清单与状态</span>
+├─ <span class="ft-dim">events/events.json</span>     <span class="ft-comment"># 日历事件</span>
+├─ <span class="ft-dir">assets/</span>               <span class="ft-comment"># 图片与附件</span>
+└─ <span class="ft-sec">vault/vault.json.enc</span>   <span class="ft-comment"># PIN 加密密码库</span></code></pre>
+            <div class="data-foot">
+              <span><i class="status-dot"></i>离线可用 · 文件始终可读</span>
+              <span>可选加密</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq" id="faq">
+        <div class="container faq-container">
+          <div class="section-head section-head-center" data-reveal>
+            <div>
+              <p class="eyebrow eyebrow-center"><span>05</span> 常见问题</p>
+              <h2>下载之前，你可能想知道。</h2>
+            </div>
+          </div>
+
+          <div class="faq-list" data-reveal>
+            <details>
+              <summary>需要注册账号或付费吗？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p>不需要。OhMyNote 没有账号体系，也没有在线订阅；下载安装后指定一个本地文件夹，就可以开始使用。</p>
+            </details>
+            <details>
+              <summary>我的数据具体存在哪里？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p>存在你选择的本地文件夹里：笔记是 <code>notes/</code> 下的 Markdown 文件，日记、日历、任务与附件也各自以清晰格式落盘。应用不会将它们上传到云端。</p>
+            </details>
+            <details>
+              <summary>支持哪些系统？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p>支持 macOS、Windows 与 Linux。安装包和历史版本统一发布在 GitHub Releases，具体文件格式以发布页为准。</p>
+            </details>
+            <details>
+              <summary>插件会不会让应用变慢？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p>画布、任务、日历等能力按需安装与懒加载，不用时不会出现在侧栏，也不会加载对应功能模块。核心启动只围绕笔记。</p>
+            </details>
+            <details>
+              <summary>以后不想用了，笔记能带走吗？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p>可以。笔记就是普通的 <code>.md</code> 文件，文件树就是磁盘上的真实目录。复制整个文件夹即可迁移，也可以直接用任何 Markdown 编辑器继续编辑。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="section download" id="download">
+        <div class="container">
+          <div class="download-panel gradient-frame" data-reveal>
+            <div class="download-glow" aria-hidden="true"></div>
+            <div class="download-copy">
+              <p class="eyebrow eyebrow-center"><span>06</span> 免费下载</p>
+              <h2>下一篇文章，<br />写在自己的电脑里。</h2>
+              <p>安装 OhMyNote，指定一个本地文件夹，就开始。没有注册流程，也没有付费墙。</p>
+              <div class="download-actions">
+                <a class="button button-primary button-large" href="https://github.com/loveylwforever/ohmynote-site/releases/latest" target="_blank" rel="noopener noreferrer">
+                  前往 GitHub 下载
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+                </a>
+                <span>安装包与历史版本发布在 GitHub Releases</span>
+              </div>
+            </div>
+
+            <div class="platform-grid">
+              <a class="platform-card" href="https://github.com/loveylwforever/ohmynote-site/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span class="platform-icon platform-icon-glyph">
+                  <span aria-hidden="true">⌘</span>
+                </span>
+                <span class="platform-text"><strong>macOS</strong><small>下载 macOS 安装包</small></span>
+                <svg class="icon platform-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+              </a>
+              <a class="platform-card" href="https://github.com/loveylwforever/ohmynote-site/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span class="platform-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M8 21h8M12 18v3" /><path d="m7 9 2 2-2 2M12 13h4" /></svg>
+                </span>
+                <span class="platform-text"><strong>Windows</strong><small>下载 Windows 安装包</small></span>
+                <svg class="icon platform-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+              </a>
+              <a class="platform-card" href="https://github.com/loveylwforever/ohmynote-site/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span class="platform-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></svg>
+                </span>
+                <span class="platform-text"><strong>Linux</strong><small>下载 Linux 安装包</small></span>
+                <svg class="icon platform-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+              </a>
+            </div>
+            <p class="download-note">无需注册 · 无订阅 · 你的数据始终保存在本地</p>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <a class="brand footer-brand" href="#top">
-          <img src="assets/app-icon.png" alt="" width="30" height="30" />
-          <span>OhMyNote</span>
-        </a>
-        <p>把知识资产留在自己的电脑。</p>
-        <nav aria-label="页脚导航">
-          <a href="#audience">场景</a>
-          <a href="#features">功能</a>
-          <a href="#tech">技术栈</a>
-          <a href="#data">数据</a>
-          <a href="https://github.com/loveylwforever/personal-note-tauri/releases" target="_blank" rel="noopener noreferrer">发布记录</a>
-        </nav>
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="OhMyNote 首页">
+              <img src="assets/app-icon.png" alt="" width="34" height="34" />
+              <span class="brand-name">OhMyNote</span>
+            </a>
+            <p>把知识，留在自己的电脑。</p>
+            <small>本地优先的桌面知识工作台</small>
+          </div>
+          <nav class="footer-col" aria-label="产品">
+            <strong>产品</strong>
+            <a href="#features">核心能力</a>
+            <a href="#workflow">工作流</a>
+            <a href="#styles">排版风格</a>
+            <a href="#local">本地优先</a>
+          </nav>
+          <nav class="footer-col" aria-label="获取">
+            <strong>获取</strong>
+            <a href="#download">免费下载</a>
+            <a href="https://github.com/loveylwforever/ohmynote-site/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+            <a href="https://github.com/loveylwforever/ohmynote-site" target="_blank" rel="noopener noreferrer">官网仓库</a>
+          </nav>
+          <nav class="footer-col" aria-label="帮助">
+            <strong>帮助</strong>
+            <a href="#faq">常见问题</a>
+            <a href="https://github.com/loveylwforever/ohmynote-site/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 OhMyNote · 基于 Tauri 2 与 Rust 构建</span>
+          <span>Local-first, quietly.</span>
+        </div>
       </div>
     </footer>
   </body>
